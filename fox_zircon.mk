@@ -21,7 +21,7 @@ OF_OPTIONS_LIST_NUM := 9
 # Hardware & Partitions (exact zircon values)
 FOX_VENDOR_BOOT_RECOVERY := 1
 FOX_VIRTUAL_AB_DEVICE := 1
-FOX_RECOVERY_VENDOR_BOOT_PARTITION := "/dev/block/by-name/vendor_boot"
+FOX_RECOVERY_VENDOR_BOOT_PARTITION := /dev/block/by-name/vendor_boot
 OF_DYNAMIC_FULL_SIZE := 9122611200
 OF_NO_TREBLE_COMPATIBILITY_CHECK := 1
 OF_NO_REFLASH_CURRENT_ORANGEFOX := 1
@@ -33,8 +33,8 @@ OF_USE_GREEN_LED := 0
 
 # Flashlight (verified live sysfs on zircon 5.15 kernel: max_brightness=255)
 OF_FLASHLIGHT_ENABLE := 1
-OF_FL_PATH1 := "/sys/class/leds/zircon_torch0"
-OF_FL_PATH2 := "/sys/class/leds/zircon_torch1"
+OF_FL_PATH1 := /sys/class/leds/zircon_torch0
+OF_FL_PATH2 := /sys/class/leds/zircon_torch1
 
 # Data Format & FBE Safety
 OF_UNBIND_SDCARD_F2FS := 1
@@ -51,7 +51,7 @@ OF_ENABLE_ALL_PARTITION_TOOLS := 1
 OF_USE_DMCTL := 1
 
 # Quick Backup List
-OF_QUICK_BACKUP_LIST := "/boot;/init_boot;/vendor_boot;/dtbo;/data;"
+OF_QUICK_BACKUP_LIST := /boot;/init_boot;/vendor_boot;/dtbo;/data;
 
 # HyperOS / MIUI / Custom ROM Helpers
 OF_NO_MIUI_PATCH_WARNING := 1
