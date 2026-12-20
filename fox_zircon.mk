@@ -5,7 +5,8 @@
 
 # Maintainer Branding
 OF_MAINTAINER := PR (@Thetradergod)
-FOX_VERSION := R11.3_zircon
+FOX_MAINTAINER_PATCH_VERSION := 1
+FOX_BUILD_TYPE := Unofficial
 
 # Screen Layout (Redmi Note 13 Pro+ 5G: 1220x2712, center punch-hole 104px)
 OF_SCREEN_H := 2712
@@ -18,6 +19,7 @@ OF_ALLOW_DISABLE_NAVBAR := 0
 OF_OPTIONS_LIST_NUM := 9
 
 # Hardware & Partitions (exact zircon values)
+FOX_VENDOR_BOOT_RECOVERY := 1
 FOX_VIRTUAL_AB_DEVICE := 1
 FOX_RECOVERY_VENDOR_BOOT_PARTITION := "/dev/block/by-name/vendor_boot"
 OF_DYNAMIC_FULL_SIZE := 9122611200
@@ -42,7 +44,6 @@ OF_BIND_MOUNT_SDCARD_ON_FORMAT := 1
 OF_LOOP_DEVICE_ERRORS_TO_LOG := 1
 OF_FBE_METADATA_MOUNT_IGNORE := 1
 OF_DONT_PATCH_ENCRYPTED_DEVICE := 1
-OF_NO_RELOAD_AFTER_DECRYPTION := 1
 
 # Partition & Compression Tools
 OF_ENABLE_LPTOOLS := 1

@@ -16,7 +16,7 @@
 ## Flashing (After Cloud Build)
 Always back up your current working `vendor_boot.img` first!
 ```bash
-fastboot flash vendor_boot OrangeFox-R11.3-zircon-*-vendor_boot.img
+fastboot flash vendor_boot OrangeFox-R12.0-zircon-*-vendor_boot.img
 fastboot reboot recovery
 ```
 > **Note:** On `mt6886` (`zircon`), do NOT use `fastboot boot`; flash `vendor_boot` directly.

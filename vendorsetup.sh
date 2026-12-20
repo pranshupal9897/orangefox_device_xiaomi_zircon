@@ -8,13 +8,14 @@ if [ -f "$FOX_MANIFEST_ROOT/bootable/recovery/orangefox_defaults.go" ] && [ -f "
     export TW_DEFAULT_LANGUAGE="en"
     export LC_ALL="C"
 
-    # Build Identification
-    export FOX_VERSION="R11.3_$(date +%y%m%d)"
+    # Build Identification (R12.0 uses FOX_MAINTAINER_PATCH_VERSION integer; FOX_VERSION is obsolete)
+    export FOX_MAINTAINER_PATCH_VERSION="1"
+    export FOX_BUILD_TYPE="Unofficial"
     export OF_MAINTAINER="PR (@Thetradergod)"
     export ALLOW_MISSING_DEPENDENCIES=true
     export TARGET_DEVICE_ALT="zircon"
+    export FOX_VENDOR_BOOT_RECOVERY=1
     export FOX_VIRTUAL_AB_DEVICE=1
-    export FOX_USE_TWRP_RECOVERY_IMAGE_BUILDER=1
     export FOX_RECOVERY_VENDOR_BOOT_PARTITION="/dev/block/by-name/vendor_boot"
 
     # Magiskboot & AVB
@@ -29,11 +30,9 @@ if [ -f "$FOX_MANIFEST_ROOT/bootable/recovery/orangefox_defaults.go" ] && [ -f "
     export FOX_USE_NANO_EDITOR=1
     export FOX_USE_GREP_BINARY=1
     export FOX_USE_TAR_BINARY=1
-    export FOX_USE_ZIP_BINARY=1
     export FOX_USE_SED_BINARY=1
     export FOX_USE_XZ_UTILS=1
     export FOX_REPLACE_TOOLBOX_GETPROP=1
-    export FOX_REPLACE_BUSYBOX_PS=1
     export OF_ENABLE_LPTOOLS=1
     export OF_ENABLE_ALL_PARTITION_TOOLS=1
     export OF_USE_DMCTL=1
@@ -42,7 +41,6 @@ if [ -f "$FOX_MANIFEST_ROOT/bootable/recovery/orangefox_defaults.go" ] && [ -f "
     # Decryption (FBEv2 + MITEE KeyMint 2.0)
     export OF_FBE_METADATA_MOUNT_IGNORE=1
     export OF_DONT_PATCH_ENCRYPTED_DEVICE=1
-    export OF_NO_RELOAD_AFTER_DECRYPTION=1
 
     # Display Layout (1220x2712, center punch-hole)
     export OF_SCREEN_H=2712

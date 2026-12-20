@@ -12,9 +12,9 @@ on:
           - "12.1"
           - "14.1"
       build_tag:
-        description: "Optional version suffix"
+        description: "OrangeFox release tag (synced upstream R12.0)"
         required: false
-        default: "R11.3"
+        default: "R12.0"
         type: string
 
 permissions:
@@ -130,6 +130,9 @@ jobs:
           DATE_TAG=$(date +%Y%m%d)
           OUT_NAME="OrangeFox-${{ inputs.build_tag }}-zircon-${DATE_TAG}-vendor_boot.img"
           cp "$IMG" "$GITHUB_WORKSPACE/$OUT_NAME"
+          mkdir -p "$GITHUB_WORKSPACE/extra_out"
+          find "$HOME/ofox/out/target/product/zircon" -maxdepth 1 -name "OrangeFox-*.zip" -exec cp {} "$GITHUB_WORKSPACE/extra_out/" \; || true
+          ls -lh "$GITHUB_WORKSPACE/$OUT_NAME" "$GITHUB_WORKSPACE/extra_out/" || true
           echo "out_name=$OUT_NAME" >> "$GITHUB_OUTPUT"
 
       - name: Upload OrangeFox Artifact
@@ -138,9 +141,10 @@ jobs:
           name: OrangeFox-${{ inputs.build_tag }}-zircon-vendor_boot
           path: |
             ${{ steps.verify.outputs.out_name }}
+            extra_out/
             orangefox_build.log
             compile_output.log
-          if-no-files-found: error
+          if-no-files-found: ignore
 
       - name: Upload Failure Logs
         if: failure()
