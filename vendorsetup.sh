@@ -71,5 +71,5 @@ if [ -f "$FOX_MANIFEST_ROOT/bootable/recovery/orangefox_defaults.go" ] && [ -f "
     export OF_FLASHLIGHT_ENABLE=1
     export OF_FL_PATH1="/sys/class/leds/zircon_torch0"
     export OF_FL_PATH2="/sys/class/leds/zircon_torch1"
-    export TW_MAX_BRIGHTNESS=4000
+    export TW_MAX_BRIGHTNESS=16383
 fi

@@ -56,6 +56,10 @@ on post-fs-data
     chmod 0664 /sys/class/leds/zircon_torch1/brightness
     chown system system /sys/class/leds/zircon_torch0/brightness
     chown system system /sys/class/leds/zircon_torch1/brightness
+    chown system system /sys/bus/i2c/drivers/awinic_haptic/0-005a/f0_save
+    chown system system /sys/bus/i2c/drivers/awinic_haptic/0-005a/osc_save
+    chown system system /sys/bus/i2c/drivers/awinic_haptic/0-005a/custom_wave
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/0-005a/custom_wave
     chown system system /sys/bus/i2c/drivers/awinic_haptic/1-005a/f0_save
     chown system system /sys/bus/i2c/drivers/awinic_haptic/1-005a/osc_save
     chown system system /sys/bus/i2c/drivers/awinic_haptic/1-005a/custom_wave
@@ -74,6 +78,7 @@ service vibratorfeature-hal-service /vendor/bin/hw/vendor.xiaomi.hardware.vibrat
     user system
     group system input
     setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib:/system/lib64:/system/lib:/sbin
+    disabled
     seclabel u:r:recovery:s0
 
 service vendor.health-default /vendor/bin/hw/android.hardware.health-service.example_recovery
@@ -144,7 +149,14 @@ on property:crypto.ready=0
     stop vendor.gatekeeper-1-0
 
 on property:twrp.modules.loaded=true
-    start vibratorfeature-hal-service
+    chmod 0664 /sys/class/leds/zircon_torch0/brightness
+    chmod 0664 /sys/class/leds/zircon_torch1/brightness
+    chown system system /sys/class/leds/zircon_torch0/brightness
+    chown system system /sys/class/leds/zircon_torch1/brightness
+    chown system system /sys/bus/i2c/drivers/awinic_haptic/0-005a/f0_save
+    chown system system /sys/bus/i2c/drivers/awinic_haptic/0-005a/osc_save
+    chown system system /sys/bus/i2c/drivers/awinic_haptic/0-005a/custom_wave
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/0-005a/custom_wave
 
 on boot
     start vendor.health-default
