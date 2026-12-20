@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-FOX_MANIFEST_ROOT=$(gettop)
+FOX_MANIFEST_ROOT="${FOX_MANIFEST_ROOT:-$(gettop 2>/dev/null || pwd)}"
 if [ -f "$FOX_MANIFEST_ROOT/bootable/recovery/orangefox_defaults.go" ] && [ -f "$FOX_MANIFEST_ROOT/bootable/recovery/orangefox.mk" ]; then
     export TW_DEFAULT_LANGUAGE="en"
     export LC_ALL="C"

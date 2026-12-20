@@ -83,15 +83,33 @@ jobs:
           ls -la "$HOME/ofox/device/xiaomi/zircon"
 
       - name: Compile OrangeFox vendor_boot.img
+        shell: bash
         run: |
           cd "$HOME/ofox"
           export ALLOW_MISSING_DEPENDENCIES=true
           export LC_ALL="C"
+          export FOX_MANIFEST_ROOT="$HOME/ofox"
           export FOX_BUILD_LOG_FILE="$GITHUB_WORKSPACE/orangefox_build.log"
+          touch "$FOX_BUILD_LOG_FILE" "$GITHUB_WORKSPACE/compile_output.log"
+          ls -la bootable/recovery/orangefox* || true
+          set +e
           source build/envsetup.sh
+          env_rc=$?
+          echo "envsetup rc=$env_rc"
           lunch twrp_zircon-eng
+          lunch_rc=$?
+          echo "lunch rc=$lunch_rc"
+          if [ "$lunch_rc" -ne 0 ]; then
+            echo "ERROR: lunch twrp_zircon-eng failed!"
+            exit "$lunch_rc"
+          fi
+          env | grep -E '^(FOX_|OF_|TW_|TARGET_)' | sort >> "$FOX_BUILD_LOG_FILE" || true
+          set -o pipefail
           mka vendorbootimage -j$(nproc --all) 2>&1 | tee "$GITHUB_WORKSPACE/compile_output.log"
-          ls -lh out/target/product/zircon/
+          mka_rc=$?
+          echo "mka rc=$mka_rc"
+          ls -lh out/target/product/zircon/ || true
+          exit "$mka_rc"
 
       - name: Verify vendor_boot.img Header & Partition Limit
         id: verify
