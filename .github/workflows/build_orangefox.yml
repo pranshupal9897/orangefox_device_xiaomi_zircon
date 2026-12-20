@@ -1,0 +1,135 @@
+name: Build OrangeFox Recovery (zircon)
+
+on:
+  workflow_dispatch:
+    inputs:
+      fox_branch:
+        description: "OrangeFox manifest branch"
+        required: false
+        default: "12.1"
+        type: choice
+        options:
+          - "12.1"
+          - "14.1"
+      build_tag:
+        description: "Optional version suffix"
+        required: false
+        default: "R11.3"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-orangefox:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - name: Free Runner Disk Space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: false
+
+      - name: Setup 12 GB Swap Space
+        uses: pierotofy/set-swap-space@master
+        with:
+          swap-size-gb: 12
+
+      - name: Check Disk & RAM
+        run: |
+          df -h
+          free -h
+
+      - name: Checkout zircon Device Tree
+        uses: actions/checkout@v4
+        with:
+          path: device_tree
+
+      - name: Install Android Build Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y aria2 bc bison build-essential ccache curl flex \
+            g++-multilib gcc-multilib git git-lfs gnupg gperf lib32ncurses5-dev \
+            lib32readline-dev lib32z1-dev libelf-dev liblz4-tool libncurses5 \
+            libncurses5-dev libssl-dev libxml2 libxml2-utils lzop pngcrush rsync \
+            schedtool squashfs-tools xsltproc zip zlib1g-dev python3 python-is-python3
+          sudo mkdir -p /usr/local/bin
+          sudo curl -fsSL -o /usr/local/bin/repo https://storage.googleapis.com/git-repo-downloads/repo
+          sudo chmod a+x /usr/local/bin/repo
+          git config --global user.name "Thetradergod-BuildBot"
+          git config --global user.email "bot@thetradergod.local"
+
+      - name: Sync OrangeFox Sources
+        run: |
+          mkdir -p "$HOME/ofox_sync" "$HOME/ofox"
+          cd "$HOME/ofox_sync"
+          git clone --depth=1 https://gitlab.com/OrangeFox/sync.git
+          cd sync
+          bash ./orangefox_sync.sh --branch "${{ inputs.fox_branch }}" --path "$HOME/ofox"
+          df -h
+
+      - name: Install Device Tree into OrangeFox Source
+        run: |
+          mkdir -p "$HOME/ofox/device/xiaomi"
+          rm -rf "$HOME/ofox/device/xiaomi/zircon"
+          cp -a "$GITHUB_WORKSPACE/device_tree" "$HOME/ofox/device/xiaomi/zircon"
+          rm -rf "$HOME/ofox/device/xiaomi/zircon/.git" "$HOME/ofox/device/xiaomi/zircon/.github"
+          ls -la "$HOME/ofox/device/xiaomi/zircon"
+
+      - name: Compile OrangeFox vendor_boot.img
+        run: |
+          cd "$HOME/ofox"
+          export ALLOW_MISSING_DEPENDENCIES=true
+          export LC_ALL="C"
+          export FOX_BUILD_LOG_FILE="$GITHUB_WORKSPACE/orangefox_build.log"
+          source build/envsetup.sh
+          lunch twrp_zircon-eng
+          mka vendorbootimage -j$(nproc --all) 2>&1 | tee "$GITHUB_WORKSPACE/compile_output.log"
+          ls -lh out/target/product/zircon/
+
+      - name: Verify vendor_boot.img Header & Partition Limit
+        id: verify
+        run: |
+          IMG="$HOME/ofox/out/target/product/zircon/vendor_boot.img"
+          test -f "$IMG"
+          python3 - <<'PY'
+          import hashlib, os, struct
+          p = os.path.expanduser("~/ofox/out/target/product/zircon/vendor_boot.img")
+          d = open(p, "rb").read()
+          assert d[:8] == b"VNDRBOOT", f"Bad magic: {d[:8]!r}"
+          assert len(d) <= 67108864, f"Too large: {len(d)} > 67108864"
+          hdr_ver, page_sz, k_a, r_a, vram_sz = struct.unpack_from("<IIIII", d, 8)
+          hdr_sz, dtb_sz, dtb_a = struct.unpack_from("<IIQ", d, 28 + 2048 + 4 + 16)
+          sha = hashlib.sha256(d).hexdigest()
+          print(f"OK: magic=VNDRBOOT size={len(d)} hdr_ver={hdr_ver} page_sz={page_sz} vram_sz={vram_sz} dtb_sz={dtb_sz} sha256={sha}")
+          PY
+          DATE_TAG=$(date +%Y%m%d)
+          OUT_NAME="OrangeFox-${{ inputs.build_tag }}-zircon-${DATE_TAG}-vendor_boot.img"
+          cp "$IMG" "$GITHUB_WORKSPACE/$OUT_NAME"
+          echo "out_name=$OUT_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Upload OrangeFox Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OrangeFox-${{ inputs.build_tag }}-zircon-vendor_boot
+          path: |
+            ${{ steps.verify.outputs.out_name }}
+            orangefox_build.log
+            compile_output.log
+          if-no-files-found: error
+
+      - name: Upload Failure Logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: OrangeFox-zircon-failure-logs
+          path: |
+            orangefox_build.log
+            compile_output.log
+          if-no-files-found: ignore
