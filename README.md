@@ -6,12 +6,12 @@
 
 ## Verified Release Downloads (`Enforcing` & `Permissive` — 2 Files Only)
 
-Both `.img` files ship with all verified hardware/UI/FBEv2/`fastbootd` fixes AND the **Universal `HOS3 5.15.194` + `miev.ko` Multi-ROM Touch/Module Stack** (`Maintainer: PR (@Thetradergod)` splash):
+Both `.img` files are built by GitHub Actions CI Run `#8` (`50850885142`, commit `7725c7a`) with all verified hardware/UI/FBEv2/`fastbootd` fixes AND the **Universal `HOS3 5.15.194` + `miev.ko` Multi-ROM Touch/Module Stack** (`Maintainer: PR (@Thetradergod)` splash):
 
 | Mode | File | Kernel / Mode | Size | SHA-256 |
 | --- | --- | --- | --- | --- |
-| **Enforcing** | `OrangeFox-R12.0_1-Unofficial-zircon-Enforcing-vendor_boot.img` | `Universal 5.15.94-5.15.194` (`bootopt=64S3,32N2,64N2`) | 67,108,864 B | `3391e7edbdaffe9c665c57df658a67e315c42ed41b76df1e1bb9f728910b4221` |
-| **Permissive** | `OrangeFox-R12.0_1-Unofficial-zircon-Permissive-vendor_boot.img` | `Universal 5.15.94-5.15.194` (`androidboot.selinux=permissive`) | 67,108,864 B | `f256ea78eec62ed4684eefaa28d89d4aef8ae72a133eeca0c40fa1a3cf772a12` |
+| **Enforcing** | `OrangeFox-R12.0_1-Unofficial-zircon-Enforcing-vendor_boot.img` | `Universal 5.15.94-5.15.194` (`bootopt=64S3,32N2,64N2`) | 67,108,864 B | `06ae0a2549ea186d6b47ecdf0f4f89466643433adc2fc74713e4f6a54ab5af62` |
+| **Permissive** | `OrangeFox-R12.0_1-Unofficial-zircon-Permissive-vendor_boot.img` | `Universal 5.15.94-5.15.194` (`androidboot.selinux=permissive`) | 67,108,864 B | `527d949dcdd1fda7d92ae385110c0cf8324f02f4c1a1b547818807817ba8cf51` |
 
 *(Need a custom kernel module set for another port kernel? Use [`scripts/build_zircon_ofox_vb.py`](scripts/build_zircon_ofox_vb.py) locally.)*
 
