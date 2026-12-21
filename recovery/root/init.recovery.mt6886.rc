@@ -7,6 +7,7 @@ on init
     setprop sys.usb.ffs.aio_compat 1
     export LD_LIBRARY_PATH /system/lib64:/vendor/lib64:/vendor/lib64/hw
     setprop crypto.ready 1
+    symlink /system/bin/make_f2fs /system/bin/mkfs.f2fs
 
 on fs
     install_keyring
@@ -22,7 +23,6 @@ on post-fs
     start boot-hal-1-2
     symlink /dev/block/platform/bootdevice /dev/block/bootdevice
     exec u:r:update_engine:s0 root root -- /system/bin/mtk_plpath_utils
-    start mtk.plpath.utils.link
 
 on property:persist.vendor.mtk.pl_lnk=1
     symlink /dev/block/mapper/pl_a /dev/block/by-name/preloader_raw_a
@@ -78,6 +78,7 @@ service vibratorfeature-hal-service /vendor/bin/hw/vendor.xiaomi.hardware.vibrat
     user system
     group system input
     setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib:/system/lib64:/system/lib:/sbin
+    setenv LD_PRELOAD /system/lib64/libc++_a15.so
     disabled
     seclabel u:r:recovery:s0
 
@@ -121,6 +122,7 @@ on property:crypto.ready=1
     start vendor.keymint-mitee
 
 on property:hwservicemanager.ready=true
+    start health-hal-2-1
     start vendor.keymint-mitee
     start vendor.gatekeeper-1-0
 
@@ -157,6 +159,7 @@ on property:twrp.modules.loaded=true
     chown system system /sys/bus/i2c/drivers/awinic_haptic/0-005a/osc_save
     chown system system /sys/bus/i2c/drivers/awinic_haptic/0-005a/custom_wave
     chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/0-005a/custom_wave
+    start vibratorfeature-hal-service
 
 on boot
     start vendor.health-default

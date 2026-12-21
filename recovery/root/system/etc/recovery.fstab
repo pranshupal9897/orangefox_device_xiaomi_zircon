@@ -28,4 +28,3 @@ odm_dlkm                                /odm_dlkm     erofs   ro                
 /dev/block/by-name/misc                 /misc         emmc    defaults                                                                                                                                                                      defaults
 /dev/block/by-name/persist              /persist      ext4    noatime,nosuid,nodev,barrier=1                                                                                                                                                wait
 /dev/block/by-name/rescue               /cache        ext4    noatime,nosuid,nodev,barrier=1                                                                                                                                                wait
-/devices/platform/soc/11201000.usb0/11200000.xhci*  auto  vfat  defaults  voldmanaged=usbotg:auto

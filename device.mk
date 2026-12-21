@@ -69,13 +69,12 @@ PRODUCT_PACKAGES += \
 # HIDL / VINTF
 PRODUCT_ENFORCE_VINTF_MANIFEST := true
 
-# Keymaster / Keymint / Keystore2
+# Keymaster / Keymint
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@4.1 \
     android.hardware.security.keymint \
     android.hardware.security.secureclock \
-    android.hardware.security.sharedsecret \
-    android.system.keystore2
+    android.hardware.security.sharedsecret
 
 # MTK Preloader Path Utils
 PRODUCT_PACKAGES += \
@@ -84,7 +83,8 @@ PRODUCT_PACKAGES += \
 
 # Relink Libraries
 TARGET_RECOVERY_DEVICE_MODULES += \
-    android.hardware.keymaster@4.1
+    android.hardware.keymaster@4.1 \
+    android.system.keystore2-V1-ndk_platform
 
 TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += \
     $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.keymaster@4.1.so \
