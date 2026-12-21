@@ -58,7 +58,7 @@ jobs:
             g++-multilib gcc-multilib git git-lfs gnupg gperf lib32ncurses5-dev \
             lib32readline-dev lib32z1-dev libelf-dev liblz4-tool libncurses5 \
             libncurses5-dev libssl-dev libxml2 libxml2-utils lzop pngcrush rsync \
-            schedtool squashfs-tools xsltproc zip zlib1g-dev python3 python-is-python3
+            schedtool squashfs-tools xsltproc zip zlib1g-dev python3 python3-lz4 python-is-python3
           sudo mkdir -p /usr/local/bin
           sudo curl -fsSL -o /usr/local/bin/repo https://storage.googleapis.com/git-repo-downloads/repo
           sudo chmod a+x /usr/local/bin/repo
@@ -130,6 +130,7 @@ jobs:
           DATE_TAG=$(date +%Y%m%d)
           OUT_NAME="OrangeFox-${{ inputs.build_tag }}_1-Unofficial-zircon-vendor_boot.img"
           cp "$IMG" "$GITHUB_WORKSPACE/$OUT_NAME"
+          python3 "$HOME/ofox/device/xiaomi/zircon/scripts/finalize_ofox_ci.py" "$GITHUB_WORKSPACE/$OUT_NAME" "$GITHUB_WORKSPACE/device_tree"
           mkdir -p "$GITHUB_WORKSPACE/extra_out"
           find "$HOME/ofox/out/target/product/zircon" -maxdepth 1 -name "OrangeFox-*.zip" -exec cp {} "$GITHUB_WORKSPACE/extra_out/" \; || true
           ls -lh "$GITHUB_WORKSPACE/$OUT_NAME" "$GITHUB_WORKSPACE/extra_out/" || true
