@@ -291,7 +291,14 @@ def build_vendor_boot(
     by_name: dict[str, dict] = {}
     for it in r_vb['items']:
         if is_rom_take(it['name']):
-            by_name[it['name']] = it
+            ent = dict(it)
+            if ent['name'].startswith('first_stage_ramdisk/fstab.'):
+                txt = ent['data'].decode('utf-8', 'replace')
+                txt = re.sub(r',avb_keys=[^,\s]+', '', txt)
+                txt = re.sub(r',avb=[^,\s]+', '', txt)
+                txt = re.sub(r',avb\b', '', txt)
+                ent['data'] = txt.encode('utf-8')
+            by_name[ent['name']] = ent
 
     for it in o_vb['items']:
         nm = it['name']

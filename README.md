@@ -6,20 +6,21 @@
 
 ## Verified Release Downloads (`Enforcing` & `Permissive` — 2 Files Only)
 
-Both `.img` files ship with all verified hardware/UI/FBEv2/`fastbootd` fixes (`5.15.123` modules + `Maintainer: PR (@Thetradergod)` splash):
+Both `.img` files ship with all verified hardware/UI/FBEv2/`fastbootd` fixes AND the **Universal `HOS3 5.15.194` + `miev.ko` Multi-ROM Touch/Module Stack** (`Maintainer: PR (@Thetradergod)` splash):
 
 | Mode | File | Kernel / Mode | Size | SHA-256 |
 | --- | --- | --- | --- | --- |
-| **Enforcing** | `OrangeFox-R12.0_1-Unofficial-zircon-Enforcing-vendor_boot.img` | `5.15.123-android13-8` (`bootopt=64S3,32N2,64N2`) | 67,108,864 B | `4684f99711ea3d2d20c7b77e902ab19f365605d785ecb224f6c510ce8810e000` |
-| **Permissive** | `OrangeFox-R12.0_1-Unofficial-zircon-Permissive-vendor_boot.img` | `5.15.123-android13-8` (`androidboot.selinux=permissive`) | 67,108,864 B | `5605469b58746dd14340ade4d3b978e1641fb3c880309136abb470efb8a51a19` |
+| **Enforcing** | `OrangeFox-R12.0_1-Unofficial-zircon-Enforcing-vendor_boot.img` | `Universal 5.15.94-5.15.194` (`bootopt=64S3,32N2,64N2`) | 67,108,864 B | `3391e7edbdaffe9c665c57df658a67e315c42ed41b76df1e1bb9f728910b4221` |
+| **Permissive** | `OrangeFox-R12.0_1-Unofficial-zircon-Permissive-vendor_boot.img` | `Universal 5.15.94-5.15.194` (`androidboot.selinux=permissive`) | 67,108,864 B | `f256ea78eec62ed4684eefaa28d89d4aef8ae72a133eeca0c40fa1a3cf772a12` |
 
 *(Need a custom kernel module set for another port kernel? Use [`scripts/build_zircon_ofox_vb.py`](scripts/build_zircon_ofox_vb.py) locally.)*
 
 ## Permanent Device-Tree & CI Fixes Included
-- **Upgraded `5.15.123` Modules + Torch/Haptic `.ko`s & AVB-Clean Fstab (`recovery/root/lib/modules/`, `prebuilt/dtb`):**
-  - Bundles all `211` `.ko` modules + `modules.*` (`216` files) including `flashlight.ko`, `zircon_lm3644.ko`, `v4l2-fwnode.ko`, `v4l2-async.ko`, `mtk_bp_thl.ko`, and `haptic.ko`, removes stale `vendor/lib/modules/1.1/haptic.ko`, updates `275,426 B` DTB, and AVB-clean `first_stage_ramdisk/fstab.*`.
+- **Universal Multi-ROM Module Stack (`HOS3 5.15.194` + `miev.ko` + `275,488 B` DTB) & AVB-Clean Fstab (`recovery/root/lib/modules/`, `prebuilt/dtb`):**
+  - Bundles `206` unified `5.15.194-android13-8` modules (**including `miev.ko`**, `mediatek-drm.ko`, `mtk_charger_framework.ko`, `xiaomi_touch.ko`, `goodix_core.ko`) plus `6` hardware-verified recovery modules (`flashlight.ko`, `zircon_lm3644.ko`, `v4l2-fwnode.ko`, `v4l2-async.ko`, `mtk_bp_thl.ko`, `haptic.ko`) = **`212` `.ko` modules** with **`275,488 B`** DTB (`BOARD_DTB_SIZE := 275488`), removes stale `vendor/lib/modules/1.1/haptic.ko`, and keeps AVB-clean `first_stage_ramdisk/fstab.*`.
+  - Fixes **dead System OS touchscreen on HyperOS 3 / HyperOS 4 / ColorOS 16 / NothingOS v2** while preserving touchscreen across HyperOS 1 / HyperOS 2 / AOSP (`5.15.94`–`5.15.194` GKI KMI-compatible): `modules.load` (`181` lines) loads **`miev.ko`** in Stage 1 (`first_stage_init`) for `/vendor_dlkm/lib/modules/xiaomi_touch.ko` without preloading `xiaomi_touch.ko`/`goodix_core.ko` over System OS, while `modules.load.recovery` (`203` lines) loads the full touch + torch + haptics stack inside recovery.
 - **Permanent CI Post-Baker & Dual Output (`scripts/finalize_ofox_ci.py` + `.github/workflows/build_orangefox.yml`):**
-  - Injects `Maintainer: PR (@Thetradergod)` onto both splash screens, adds `/system/bin/mkfs.f2fs -> /system/bin/make_f2fs`, enforces `/sys/class/thermal/thermal_zone47/temp`, verifies `flashlight.ko`/`zircon_lm3644.ko`/`haptic.ko` + `0` missing SELinux types, and emits ONLY the clean **Enforcing + Permissive** pair + `sha256sums.txt`.
+  - Injects `Maintainer: PR (@Thetradergod)` onto both splash screens, adds `/system/bin/mkfs.f2fs -> /system/bin/make_f2fs`, enforces `/sys/class/thermal/thermal_zone47/temp`, verifies `miev.ko`/`xiaomi_touch.ko`/`goodix_core.ko`/`flashlight.ko`/`zircon_lm3644.ko`/`haptic.ko`, Stage-1 vs recovery module separation, `modules.dep` chain, + `0` missing SELinux types, and emits ONLY the clean **Enforcing + Permissive** pair + `sha256sums.txt`.
 - **KeyMint 2.0 & `keystore2` FBEv2:** `android.hidl.manager@1.2` VINTF manifest + dynamic `overrideprops.sh` + F2FS `/metadata` + `miteelog` disable for clean Format Data & PIN/Pattern decrypt.
 - **LRA Haptics & `fastbootd` USB:** `awinic_haptic` `0640` guard against `custom_wave` deadlock, `vibratorfeature` HAL on `orangefox.postinit.status=1`, `ro.orangefox.fastbootd=1`, `ro.twrp.fastbootd=1`, `zircon.postinit.vibrator=1`, and `0x4EE0`/`0xD001` USB gadget transitions.
 
