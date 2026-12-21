@@ -42,14 +42,16 @@ fi
 
 os_rel=""
 os_patch=""
+ven_patch=""
 if [ -b "$sys_dev" ]; then
     mkdir -p /tmp/_prep_sys
     if mount_ro "$sys_dev" /tmp/_prep_sys; then
-        for f in /tmp/_prep_sys/system/build.prop /tmp/_prep_sys/build.prop; do
+        for f in /tmp/_prep_sys/system/build.prop /tmp/_prep_sys/build.prop /tmp/_prep_sys/my_manifest/build.prop /tmp/_prep_sys/my_product/build.prop; do
             if [ -f "$f" ]; then
                 [ -z "$os_rel" ] && os_rel=$(read_prop ro.build.version.release "$f")
                 [ -z "$os_rel" ] && os_rel=$(read_prop ro.system.build.version.release "$f")
                 [ -z "$os_patch" ] && os_patch=$(read_prop ro.build.version.security_patch "$f")
+                [ -z "$ven_patch" ] && ven_patch=$(read_prop ro.vendor.build.security_patch "$f")
             fi
         done
         umount /tmp/_prep_sys 2>/dev/null
@@ -68,12 +70,12 @@ if [ ! -b "$ven_dev" ]; then
     done
 fi
 
-ven_patch=""
 if [ -b "$ven_dev" ]; then
     mkdir -p /tmp/_prep_ven
     if mount_ro "$ven_dev" /tmp/_prep_ven; then
         if [ -f /tmp/_prep_ven/build.prop ]; then
-            ven_patch=$(read_prop ro.vendor.build.security_patch /tmp/_prep_ven/build.prop)
+            vp=$(read_prop ro.vendor.build.security_patch /tmp/_prep_ven/build.prop)
+            [ -n "$vp" ] && ven_patch="$vp"
             [ -z "$os_rel" ] && os_rel=$(read_prop ro.build.recovery.version.release /tmp/_prep_ven/build.prop)
         fi
         umount /tmp/_prep_ven 2>/dev/null

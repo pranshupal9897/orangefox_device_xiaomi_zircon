@@ -58,12 +58,12 @@ on post-fs-data
     chown system system /sys/class/leds/zircon_torch1/brightness
     chown system system /sys/bus/i2c/drivers/awinic_haptic/0-005a/f0_save
     chown system system /sys/bus/i2c/drivers/awinic_haptic/0-005a/osc_save
-    chown system system /sys/bus/i2c/drivers/awinic_haptic/0-005a/custom_wave
-    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/0-005a/custom_wave
+    chown root root /sys/bus/i2c/drivers/awinic_haptic/0-005a/custom_wave
+    chmod 0640 /sys/bus/i2c/drivers/awinic_haptic/0-005a/custom_wave
     chown system system /sys/bus/i2c/drivers/awinic_haptic/1-005a/f0_save
     chown system system /sys/bus/i2c/drivers/awinic_haptic/1-005a/osc_save
-    chown system system /sys/bus/i2c/drivers/awinic_haptic/1-005a/custom_wave
-    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/1-005a/custom_wave
+    chown root root /sys/bus/i2c/drivers/awinic_haptic/1-005a/custom_wave
+    chmod 0640 /sys/bus/i2c/drivers/awinic_haptic/1-005a/custom_wave
 
 service mtk.plpath.utils.link /system/bin/mtk_plpath_utils
     class main
@@ -155,8 +155,8 @@ on property:twrp.modules.loaded=true
     chown system system /sys/class/leds/zircon_torch1/brightness
     chown system system /sys/bus/i2c/drivers/awinic_haptic/0-005a/f0_save
     chown system system /sys/bus/i2c/drivers/awinic_haptic/0-005a/osc_save
-    chown system system /sys/bus/i2c/drivers/awinic_haptic/0-005a/custom_wave
-    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/0-005a/custom_wave
+    chown root root /sys/bus/i2c/drivers/awinic_haptic/0-005a/custom_wave
+    chmod 0640 /sys/bus/i2c/drivers/awinic_haptic/0-005a/custom_wave
     chmod 0664 /sys/bus/i2c/drivers/awinic_haptic/0-005a/activate
     chmod 0664 /sys/bus/i2c/drivers/awinic_haptic/0-005a/duration
     chmod 0664 /sys/bus/i2c/drivers/awinic_haptic/0-005a/index
