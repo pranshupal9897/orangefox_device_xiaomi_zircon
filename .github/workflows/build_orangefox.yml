@@ -128,7 +128,7 @@ jobs:
           print(f"OK: magic=VNDRBOOT size={len(d)} hdr_ver={hdr_ver} page_sz={page_sz} vram_sz={vram_sz} dtb_sz={dtb_sz} sha256={sha}")
           PY
           DATE_TAG=$(date +%Y%m%d)
-          OUT_NAME="OrangeFox-${{ inputs.build_tag }}-zircon-${DATE_TAG}-vendor_boot.img"
+          OUT_NAME="OrangeFox-${{ inputs.build_tag }}_1-Unofficial-zircon-vendor_boot.img"
           cp "$IMG" "$GITHUB_WORKSPACE/$OUT_NAME"
           mkdir -p "$GITHUB_WORKSPACE/extra_out"
           find "$HOME/ofox/out/target/product/zircon" -maxdepth 1 -name "OrangeFox-*.zip" -exec cp {} "$GITHUB_WORKSPACE/extra_out/" \; || true
