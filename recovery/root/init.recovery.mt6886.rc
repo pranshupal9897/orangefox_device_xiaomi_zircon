@@ -188,5 +188,11 @@ on property:orangefox.postinit.status=1
 on property:ro.orangefox.fastbootd=1
     start vibratorfeature-hal-service
 
+on property:ro.twrp.fastbootd=1
+    start vibratorfeature-hal-service
+
+on property:zircon.postinit.vibrator=1
+    start vibratorfeature-hal-service
+
 on boot
     start vendor.health-default

@@ -4,27 +4,28 @@
 **Tree / Branch:** `fox_12.1` (`R12.0`, `vendor_boot` v4, Virtual A/B)  
 **GitHub Actions Cloud Builder:** [`.github/workflows/build_orangefox.yml`](.github/workflows/build_orangefox.yml)
 
-## Verified Release Variants (`Enforcing` & `Permissive`)
+## Verified Release Downloads (`Enforcing` & `Permissive` — 2 Files Only)
 
-Pick the `.img` matching your ROM's kernel & SELinux policy (`boot.img` remains untouched from your ROM):
+Both `.img` files ship with all verified hardware/UI/FBEv2/`fastbootd` fixes (`5.15.123` modules + `Maintainer: PR (@Thetradergod)` splash):
 
-| Mode | File | Target ROM / Kernel | Size | SHA-256 |
+| Mode | File | Kernel / Mode | Size | SHA-256 |
 | --- | --- | --- | --- | --- |
-| **Enforcing** | `OrangeFox-R12.0_1-Unofficial-zircon-Enforcing-HyperOS1_5.15.123-vendor_boot.img` | **HyperOS 1.0** (`5.15.123-android13-8`) | 67,108,864 B | `3868b78276ad8409e46cdacfb41a4c220a537611589d2a33af9045cf44bcfe4e` |
-| **Enforcing** | `OrangeFox-R12.0_1-Unofficial-zircon-Enforcing-Stock_5.15.180-vendor_boot.img` | **Stock HyperOS 2 / 3** (`5.15.180-android13-8`) | 67,108,864 B | `88242ba54f4408c5cd9c7c5fbe9706e9f19dec16a06bd5dd22f4fb23b08ae3e2` |
-| **Enforcing** | `OrangeFox-R12.0_1-Unofficial-zircon-Enforcing-AOSP_5.15.194-vendor_boot.img` | **AOSP / InfinityX** (`5.15.194-android13-8`, Enforcing) | 67,108,864 B | `412ae84f2a1a6e1ee70a11fe49656fa90953525c4c21474f096bfdb542b71149` |
-| **Permissive** | `OrangeFox-R12.0_1-Unofficial-zircon-Permissive-ColorOS_5.15.194-vendor_boot.img` | **ColorOS 16.x Port** (`5.15.194-android13-8`, Permissive) | 67,108,864 B | `c1535b50814f5ebe477af92cdda0718469b1a63520022ca11c6f9c5cf1f1ce2e` |
-| **Permissive** | `OrangeFox-R12.0_1-Unofficial-zircon-Permissive-MYUI8_Nebula_5.15.94-vendor_boot.img` | **MYUI 8 / Nebula Kernel** (`5.15.94-nebula`, Permissive) | 67,108,864 B | `78c7cb1a7e09a02d2a533bf5100818718fb991da43acfcfbbb110707499e6e14` |
+| **Enforcing** | `OrangeFox-R12.0_1-Unofficial-zircon-Enforcing-vendor_boot.img` | `5.15.123-android13-8` (`bootopt=64S3,32N2,64N2`) | 67,108,864 B | `4684f99711ea3d2d20c7b77e902ab19f365605d785ecb224f6c510ce8810e000` |
+| **Permissive** | `OrangeFox-R12.0_1-Unofficial-zircon-Permissive-vendor_boot.img` | `5.15.123-android13-8` (`androidboot.selinux=permissive`) | 67,108,864 B | `5605469b58746dd14340ade4d3b978e1641fb3c880309136abb470efb8a51a19` |
 
-## Hardware-Verified Fixes Included
-- **Permanent CI Post-Baker (`scripts/finalize_ofox_ci.py`):** Automatically injects `Maintainer: PR (@Thetradergod)` onto both default and SED splash screens, verifies `/system/bin/mkfs.f2fs -> /system/bin/make_f2fs`, enforces `/sys/class/thermal/thermal_zone47/temp`, sets `.rc`/`.sh` permissions, and verifies **0** missing SELinux types.
-- **KeyMint 2.0 & `keystore2` FBEv2:** `android.hidl.manager@1.2` VINTF manifest + dynamic `overrideprops.sh` (`system`, `vendor`, `my_manifest`, `my_product`) + F2FS `/metadata` + `miteelog` fix for clean Format Data & PIN/Pattern decrypt.
-- **LRA Haptics & `fastbootd` USB:** `awinic_haptic` `0640` guard against `custom_wave` deadlock, `vibratorfeature` HAL in recovery & `fastbootd`, non-clashing `0x4EE0`/`0xD001`/`0xFF48` USB gadget transitions.
-- **Multi-ROM Repacker (`scripts/build_zircon_ofox_vb.py`):** Combines verified userspace ramdisk with matching ROM `.ko` modules (`v4l2-fwnode`, `flashlight`, `zircon_lm3644`, `haptic`), `dtb`, and `first_stage_ramdisk`.
+*(Need a custom kernel module set for another port kernel? Use [`scripts/build_zircon_ofox_vb.py`](scripts/build_zircon_ofox_vb.py) locally.)*
+
+## Permanent Device-Tree & CI Fixes Included
+- **Upgraded `5.15.123` Modules + Torch/Haptic `.ko`s & AVB-Clean Fstab (`recovery/root/lib/modules/`, `prebuilt/dtb`):**
+  - Bundles all `211` `.ko` modules + `modules.*` (`216` files) including `flashlight.ko`, `zircon_lm3644.ko`, `v4l2-fwnode.ko`, `v4l2-async.ko`, `mtk_bp_thl.ko`, and `haptic.ko`, removes stale `vendor/lib/modules/1.1/haptic.ko`, updates `275,426 B` DTB, and AVB-clean `first_stage_ramdisk/fstab.*`.
+- **Permanent CI Post-Baker & Dual Output (`scripts/finalize_ofox_ci.py` + `.github/workflows/build_orangefox.yml`):**
+  - Injects `Maintainer: PR (@Thetradergod)` onto both splash screens, adds `/system/bin/mkfs.f2fs -> /system/bin/make_f2fs`, enforces `/sys/class/thermal/thermal_zone47/temp`, verifies `flashlight.ko`/`zircon_lm3644.ko`/`haptic.ko` + `0` missing SELinux types, and emits ONLY the clean **Enforcing + Permissive** pair + `sha256sums.txt`.
+- **KeyMint 2.0 & `keystore2` FBEv2:** `android.hidl.manager@1.2` VINTF manifest + dynamic `overrideprops.sh` + F2FS `/metadata` + `miteelog` disable for clean Format Data & PIN/Pattern decrypt.
+- **LRA Haptics & `fastbootd` USB:** `awinic_haptic` `0640` guard against `custom_wave` deadlock, `vibratorfeature` HAL on `orangefox.postinit.status=1`, `ro.orangefox.fastbootd=1`, `ro.twrp.fastbootd=1`, `zircon.postinit.vibrator=1`, and `0x4EE0`/`0xD001` USB gadget transitions.
 
 ## Flash Commands (Bootloader)
 ```cmd
-fastboot flash vendor_boot_a <matching-image>.img
-fastboot flash vendor_boot_b <matching-image>.img
+fastboot flash vendor_boot_a OrangeFox-R12.0_1-Unofficial-zircon-Enforcing-vendor_boot.img
+fastboot flash vendor_boot_b OrangeFox-R12.0_1-Unofficial-zircon-Enforcing-vendor_boot.img
 fastboot reboot recovery
 ```
