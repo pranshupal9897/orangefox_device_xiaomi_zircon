@@ -69,12 +69,13 @@ PRODUCT_PACKAGES += \
 # HIDL / VINTF
 PRODUCT_ENFORCE_VINTF_MANIFEST := true
 
-# Keymaster / Keymint
+# Keymaster / Keymint / Keystore2
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@4.1 \
     android.hardware.security.keymint \
     android.hardware.security.secureclock \
-    android.hardware.security.sharedsecret
+    android.hardware.security.sharedsecret \
+    android.system.keystore2
 
 # MTK Preloader Path Utils
 PRODUCT_PACKAGES += \
