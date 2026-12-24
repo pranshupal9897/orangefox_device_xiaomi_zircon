@@ -46,15 +46,16 @@ ven_patch=""
 if [ -b "$sys_dev" ]; then
     mkdir -p /tmp/_prep_sys
     if mount_ro "$sys_dev" /tmp/_prep_sys; then
-        for f in /tmp/_prep_sys/system/build.prop /tmp/_prep_sys/build.prop /tmp/_prep_sys/my_manifest/build.prop /tmp/_prep_sys/my_product/build.prop; do
+        for f in /tmp/_prep_sys/system/build.prop /tmp/_prep_sys/system/etc/build.prop /tmp/_prep_sys/build.prop /tmp/_prep_sys/system/system_ext/etc/build.prop /tmp/_prep_sys/my_manifest/build.prop /tmp/_prep_sys/my_product/build.prop; do
             if [ -f "$f" ]; then
                 [ -z "$os_rel" ] && os_rel=$(read_prop ro.build.version.release "$f")
                 [ -z "$os_rel" ] && os_rel=$(read_prop ro.system.build.version.release "$f")
+                [ -z "$os_rel" ] && os_rel=$(read_prop ro.build.version.release_or_codename "$f")
                 [ -z "$os_patch" ] && os_patch=$(read_prop ro.build.version.security_patch "$f")
                 [ -z "$ven_patch" ] && ven_patch=$(read_prop ro.vendor.build.security_patch "$f")
             fi
         done
-        umount /tmp/_prep_sys 2>/dev/null
+        umount /tmp/_prep_sys 2>/dev/null || umount -l /tmp/_prep_sys 2>/dev/null
     fi
     rmdir /tmp/_prep_sys 2>/dev/null
     [ "$mapped_sys" -eq 1 ] && lptools unmap "$sys_part" >/dev/null 2>&1
@@ -73,12 +74,15 @@ fi
 if [ -b "$ven_dev" ]; then
     mkdir -p /tmp/_prep_ven
     if mount_ro "$ven_dev" /tmp/_prep_ven; then
-        if [ -f /tmp/_prep_ven/build.prop ]; then
-            vp=$(read_prop ro.vendor.build.security_patch /tmp/_prep_ven/build.prop)
-            [ -n "$vp" ] && ven_patch="$vp"
-            [ -z "$os_rel" ] && os_rel=$(read_prop ro.build.recovery.version.release /tmp/_prep_ven/build.prop)
-        fi
-        umount /tmp/_prep_ven 2>/dev/null
+        for vf in /tmp/_prep_ven/build.prop /tmp/_prep_ven/etc/build.prop; do
+            if [ -f "$vf" ]; then
+                vp=$(read_prop ro.vendor.build.security_patch "$vf")
+                [ -n "$vp" ] && ven_patch="$vp"
+                [ -z "$os_rel" ] && os_rel=$(read_prop ro.build.recovery.version.release "$vf")
+                [ -z "$os_rel" ] && os_rel=$(read_prop ro.vendor.build.version.release "$vf")
+            fi
+        done
+        umount /tmp/_prep_ven 2>/dev/null || umount -l /tmp/_prep_ven 2>/dev/null
     fi
     rmdir /tmp/_prep_ven 2>/dev/null
     [ "$mapped_ven" -eq 1 ] && lptools unmap "$ven_part" >/dev/null 2>&1

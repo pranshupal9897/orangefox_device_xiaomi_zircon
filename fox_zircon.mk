@@ -5,7 +5,7 @@
 
 # Maintainer Branding
 OF_MAINTAINER := PR (@Thetradergod)
-FOX_MAINTAINER_PATCH_VERSION := 1
+FOX_MAINTAINER_PATCH_VERSION := 2
 FOX_BUILD_TYPE := Unofficial
 
 # Screen Layout (Redmi Note 13 Pro+ 5G: 1220x2712, center punch-hole 104px)

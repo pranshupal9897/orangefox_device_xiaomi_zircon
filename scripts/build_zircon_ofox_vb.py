@@ -150,7 +150,7 @@ def is_vermagic_compatible(mod_vm: str, target_vm: str) -> bool:
 
 def inject_extra_modules(by_name: dict[str, dict], mods_dir: pathlib.Path, target_vermagic: str) -> list[str]:
     """Inject torch/haptic modules from mods_dir in topological order with vermagic checks."""
-    candidates = ['v4l2-fwnode.ko', 'v4l2-async.ko', 'mtk_bp_thl.ko', 'flashlight.ko', 'zircon_lm3644.ko', 'haptic.ko', 'awinic_haptic.ko', 'haptic_hv.ko']
+    candidates = ['v4l2-fwnode.ko', 'v4l2-async.ko', 'v4l2-flash-led-class.ko', 'mtk_bp_thl.ko', 'flashlight.ko', 'lm3644.ko', 'zircon_lm3644.ko', 'haptic.ko', 'awinic_haptic.ko', 'haptic_hv.ko']
     present = []
     for mod in candidates:
         p = mods_dir / mod

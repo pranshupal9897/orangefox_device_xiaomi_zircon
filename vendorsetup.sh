@@ -9,7 +9,7 @@ if [ -f "$FOX_MANIFEST_ROOT/bootable/recovery/orangefox_defaults.go" ] && [ -f "
     export LC_ALL="C"
 
     # Build Identification (R12.0 uses FOX_MAINTAINER_PATCH_VERSION integer; FOX_VERSION is obsolete)
-    export FOX_MAINTAINER_PATCH_VERSION="1"
+    export FOX_MAINTAINER_PATCH_VERSION="2"
     export FOX_BUILD_TYPE="Unofficial"
     export OF_MAINTAINER="PR (@Thetradergod)"
     export ALLOW_MISSING_DEPENDENCIES=true

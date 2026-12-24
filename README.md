@@ -1,32 +1,44 @@
-# OrangeFox Recovery (`R12.0_1`) — Xiaomi Redmi Note 13 Pro+ 5G (`zircon` / `mt6886`)
+# OrangeFox Recovery (`R12.0_2`) — Xiaomi Redmi Note 13 Pro+ 5G (`zircon` / `mt6886`)
 
 **Maintainer:** PR (`@Thetradergod`)  
-**Tree / Branch:** `fox_12.1` (`R12.0`, `vendor_boot` v4, Virtual A/B)  
+**Tree / Branch:** `fox_12.1` (`R12.0_2`, `vendor_boot` v4, Virtual A/B)  
+**GoFile Mirror:** https://gofile.io/d/iXOQogv9  
 **GitHub Actions Cloud Builder:** [`.github/workflows/build_orangefox.yml`](.github/workflows/build_orangefox.yml)
 
-## Verified Release Downloads (`Enforcing` & `Permissive` — 2 Files Only)
+## Verified `R12.0_2` Release Downloads (`vendor_boot` v4, `67,108,864 B` / `64 MiB` each)
 
-Both `.img` files are built by GitHub Actions CI Run `#8` (`50850885142`, commit `7725c7a`) with all verified hardware/UI/FBEv2/`fastbootd` fixes AND the **Universal `HOS3 5.15.194` + `miev.ko` Multi-ROM Touch/Module Stack** (`Maintainer: PR (@Thetradergod)` splash):
+All four `.img` files include the verified `275,488 B` `mt6886.dtb` (`4291e450`), `fstab.mt6886`, `/sys/class/thermal/thermal_zone47/temp`, `/system/bin/mkfs.f2fs`, and `Maintainer: PR (@Thetradergod)` splash:
 
-| Mode | File | Kernel / Mode | Size | SHA-256 |
-| --- | --- | --- | --- | --- |
-| **Enforcing** | `OrangeFox-R12.0_1-Unofficial-zircon-Enforcing-vendor_boot.img` | `Universal 5.15.94-5.15.194` (`bootopt=64S3,32N2,64N2`) | 67,108,864 B | `06ae0a2549ea186d6b47ecdf0f4f89466643433adc2fc74713e4f6a54ab5af62` |
-| **Permissive** | `OrangeFox-R12.0_1-Unofficial-zircon-Permissive-vendor_boot.img` | `Universal 5.15.94-5.15.194` (`androidboot.selinux=permissive`) | 67,108,864 B | `527d949dcdd1fda7d92ae385110c0cf8324f02f4c1a1b547818807817ba8cf51` |
+| Variant | File | Kernel Modules (`vermagic`) | SHA-256 |
+| --- | --- | --- | --- |
+| **Universal HOS3 (Enforcing)** | `OrangeFox-R12.0_2-Unofficial-zircon-Universal-HOS3-Enforcing-vendor_boot.img` | `5.15.194` (`HOS3` / Stock / HyperOS Ports) | `bd07df4aa030214a49234975355a366720ddf2c8206f00e975a6b0c81835e240` |
+| **Universal HOS3 (Permissive)** | `OrangeFox-R12.0_2-Unofficial-zircon-Universal-HOS3-Permissive-vendor_boot.img` | `5.15.194` (`androidboot.selinux=permissive`) | `24df6b968daa9a962149271ba27c952a1df8dc8c3d7b7d34c5ad048c2426ea9c` |
+| **AOSP 5.15 (Enforcing)** | `OrangeFox-R12.0_2-Unofficial-zircon-AOSP-5.15-Enforcing-vendor_boot.img` | `5.15.227-android13-8-g65630bb6f73e` | `6d4fdce97106e5b132ebdd8ea1b9b53402e37b10d24d327ad9a7ec6d2d5fce7e` |
+| **AOSP 5.15 (Permissive)** | `OrangeFox-R12.0_2-Unofficial-zircon-AOSP-5.15-Permissive-vendor_boot.img` | `5.15.227-android13-8` (`permissive`) | `8161787de24f1359981559f921e9a68b7a0e3a6bf957b3f877b59b3219ab6a91` |
 
 *(Need a custom kernel module set for another port kernel? Use [`scripts/build_zircon_ofox_vb.py`](scripts/build_zircon_ofox_vb.py) locally.)*
 
-## Permanent Device-Tree & CI Fixes Included
-- **Universal Multi-ROM Module Stack (`HOS3 5.15.194` + `miev.ko` + `275,488 B` DTB) & AVB-Clean Fstab (`recovery/root/lib/modules/`, `prebuilt/dtb`):**
-  - Bundles `206` unified `5.15.194-android13-8` modules (**including `miev.ko`**, `mediatek-drm.ko`, `mtk_charger_framework.ko`, `xiaomi_touch.ko`, `goodix_core.ko`) plus `6` hardware-verified recovery modules (`flashlight.ko`, `zircon_lm3644.ko`, `v4l2-fwnode.ko`, `v4l2-async.ko`, `mtk_bp_thl.ko`, `haptic.ko`) = **`212` `.ko` modules** with **`275,488 B`** DTB (`BOARD_DTB_SIZE := 275488`), removes stale `vendor/lib/modules/1.1/haptic.ko`, and keeps AVB-clean `first_stage_ramdisk/fstab.*`.
-  - Fixes **dead System OS touchscreen on HyperOS 3 / HyperOS 4 / ColorOS 16 / NothingOS v2** while preserving touchscreen across HyperOS 1 / HyperOS 2 / AOSP (`5.15.94`–`5.15.194` GKI KMI-compatible): `modules.load` (`181` lines) loads **`miev.ko`** in Stage 1 (`first_stage_init`) for `/vendor_dlkm/lib/modules/xiaomi_touch.ko` without preloading `xiaomi_touch.ko`/`goodix_core.ko` over System OS, while `modules.load.recovery` (`203` lines) loads the full touch + torch + haptics stack inside recovery.
-- **Permanent CI Post-Baker & Dual Output (`scripts/finalize_ofox_ci.py` + `.github/workflows/build_orangefox.yml`):**
-  - Injects `Maintainer: PR (@Thetradergod)` onto both splash screens, adds `/system/bin/mkfs.f2fs -> /system/bin/make_f2fs`, enforces `/sys/class/thermal/thermal_zone47/temp`, verifies `miev.ko`/`xiaomi_touch.ko`/`goodix_core.ko`/`flashlight.ko`/`zircon_lm3644.ko`/`haptic.ko`, Stage-1 vs recovery module separation, `modules.dep` chain, + `0` missing SELinux types, and emits ONLY the clean **Enforcing + Permissive** pair + `sha256sums.txt`.
-- **KeyMint 2.0 & `keystore2` FBEv2:** `android.hidl.manager@1.2` VINTF manifest + dynamic `overrideprops.sh` + F2FS `/metadata` + `miteelog` disable for clean Format Data & PIN/Pattern decrypt.
-- **LRA Haptics & `fastbootd` USB:** `awinic_haptic` `0640` guard against `custom_wave` deadlock, `vibratorfeature` HAL on `orangefox.postinit.status=1`, `ro.orangefox.fastbootd=1`, `ro.twrp.fastbootd=1`, `zircon.postinit.vibrator=1`, and `0x4EE0`/`0xD001` USB gadget transitions.
+## Permanent `R12.0_2` + Device-Tree Fixes Included
+- **`overrideprops.sh` Android 16/17 Prop Detection (`recovery/root/system/bin/overrideprops.sh`):**
+  - Expanded property lookup across `/system/build.prop`, `/system/etc/build.prop`, `/build.prop`, `/system/system_ext/etc/build.prop`, `/my_manifest/build.prop`, and `/my_product/build.prop`, falling back to `ro.build.version.release_or_codename` (`16`/`17` AOSP builds without `ro.build.version.release`), plus `/vendor/build.prop` and `/vendor/etc/build.prop` with safe `umount -l` lazy unmount fallback.
+- **Full Torch & Sensor Module Dependencies (`scripts/build_zircon_ofox_vb.py`):**
+  - Preserves and overlays `v4l2-fwnode.ko`, `v4l2-async.ko`, `v4l2-flash-led-class.ko`, `mtk_bp_thl.ko`, `flashlight.ko`, `lm3644.ko`, `zircon_lm3644.ko`, `haptic.ko`, `awinic_haptic.ko`, and `haptic_hv.ko` alongside matching kernel `vermagic`.
+- **Universal Multi-ROM Module Stack (`HOS3 5.15.194` & `AOSP 5.15.227` + `miev.ko` + `275,488 B` DTB) & AVB-Clean Fstab (`recovery/root/lib/modules/`, `prebuilt/dtb`):**
+  - Keeps Stage-1 `modules.load` minimal (`miev.ko` + core boot modules without preloading `xiaomi_touch.ko`/`goodix_core.ko` over System OS) while `modules.load.recovery` loads the full touch + torch + haptics stack inside recovery.
+  - Note: For `zircon` (Virtual A/B single-ramdisk `vendor_boot`), always flash the verified `.img` directly (`fastboot flash vendor_boot`) rather than legacy zip installers.
+- **KeyMint 2.0 & `keystore2` FBEv2, Haptics, `fastbootd` USB:**
+  - `android.hidl.manager@1.2` VINTF manifest, F2FS `/metadata`, `miteelog` disable, `awinic_haptic` `0640` guard, `vibratorfeature` HAL, `ro.orangefox.fastbootd=1`, `0x4EE0`/`0xD001` USB gadget transitions.
+  - Upstream build note: On `fox_12.1` trees where `OUT` is relative, normalize relative `outDir` via `getBuildAbsDir(ctx) + outDir` in `bootable/recovery/gui/libguitwrp_defaults.go` lines 44 & 176.
 
-## Flash Commands (Bootloader)
+## Flash Commands (Bootloader — Choose Matching Variant)
 ```cmd
-fastboot flash vendor_boot_a OrangeFox-R12.0_1-Unofficial-zircon-Enforcing-vendor_boot.img
-fastboot flash vendor_boot_b OrangeFox-R12.0_1-Unofficial-zircon-Enforcing-vendor_boot.img
+:: For AOSP ROMs (RR / RisingOS / Lunaris / AxionOS / crDroid / Infinity-X / Evolution-X):
+fastboot flash vendor_boot_a OrangeFox-R12.0_2-Unofficial-zircon-AOSP-5.15-Enforcing-vendor_boot.img
+fastboot flash vendor_boot_b OrangeFox-R12.0_2-Unofficial-zircon-AOSP-5.15-Enforcing-vendor_boot.img
+fastboot reboot recovery
+
+:: For HyperOS / ColorOS / Stock 5.15.194 ROMs:
+fastboot flash vendor_boot_a OrangeFox-R12.0_2-Unofficial-zircon-Universal-HOS3-Enforcing-vendor_boot.img
+fastboot flash vendor_boot_b OrangeFox-R12.0_2-Unofficial-zircon-Universal-HOS3-Enforcing-vendor_boot.img
 fastboot reboot recovery
 ```
